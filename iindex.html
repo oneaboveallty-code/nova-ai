@@ -1,0 +1,129 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nova AI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+
+        <div class="logo">N</div>
+
+        <h2>Nova AI</h2>
+        <span>Intelligent Assistant</span>
+
+        <button class="new-chat" id="newChat">
+            + New Chat
+        </button>
+
+        <div class="sidebar-heading">YOUR WORKSPACE</div>
+
+        <button class="nav-item">AI Assistant</button>
+
+        <button class="nav-item" id="codeMode">
+            Code Assistant
+        </button>
+
+        <div class="history-heading">
+            RECENT CHATS
+            <span id="chatCount">0</span>
+        </div>
+
+        <div class="history" id="history"></div>
+
+        <div class="sidebar-bottom">
+
+            <button class="nav-item" id="themeToggle">
+                <span id="themeIcon">☀</span>
+                <span id="themeText">Light Mode</span>
+            </button>
+
+            <div class="profile">
+                <div class="avatar">N</div>
+                <strong>Nova User</strong>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- SIDEBAR ENDS HERE -->
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <h3>Nova Assistant</h3>
+
+            <span class="status">● Online</span>
+
+        </header>
+
+        <section class="chat-area">
+
+            <div class="welcome">
+
+                <div class="logo big-logo">N</div>
+
+                <h1>
+                    Welcome to <span>Nova AI</span>
+                </h1>
+
+                <p>How can I help you today?</p>
+                <div class="card">
+                    <h3>generate idea</h3>
+                    <p>discover creative ideas</p>
+
+                </div>
+                <div class="card">
+                    <h3>write code</h3>
+                    <p>build amazing websites</p>
+                </div>
+                <div class="card">
+                    <h3>learn something</h3>
+                    <p>explore new knowlwdge</p>
+                    <div class="card">
+                        <h3>creative writing</h3>
+                        <p>bring your imagination alive</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <!-- MESSAGE INPUT -->
+        <div class="chat-box">
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Message Nova AI..."
+            >
+
+            <button id="sendBtn">↑</button>
+
+        </div>
+
+    </main>
+
+
+    <script src="my.js"></script>
+
+</body>
+</html>
