@@ -67,10 +67,12 @@ function send() {
     input.value = "";
 
     setTimeout(() => {
-        let answer = "I'm Nova AI demo. Connect an AI API for real intelligent answers!";
+let answer = /who made you|who made u|who created you|who built you/i.test(text)
+? "I was built by EITHOPYA (Nipun Kafle)! "
+: "I'm Nova AI demo. Connect an AI API for real intelligent answers!";
 
         if (/hello|hi|hey/i.test(text))
-            answer = "Hey! Welcome to Nova AI! 🚀";
+            answer = "Hey! Welcome to Nova AI! ";
         else if (/html/i.test(text))
             answer = "HTML creates website structure.";
         else if (/css/i.test(text))
@@ -78,7 +80,7 @@ function send() {
         else if (/javascript/i.test(text))
             answer = "JavaScript makes websites interactive.";
         else if (codeMode)
-            answer = "Let's work on your coding problem! 💻";
+            answer = "Let's work on your coding problem! ";
 
         addMessage("bot", answer);
         current.push({sender: "bot", text: answer});
@@ -119,3 +121,65 @@ document.querySelectorAll(".card").forEach(card => {
 
 showHistory();
 console.log("Nova AI loaded successfully!");
+input.onkeydown = e => {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send();
+    }
+};
+
+
+function showHistory() {
+    $("history").innerHTML = "";
+    $("chatCount").textContent = chats.length;
+
+    chats.forEach(chat => {
+const item = document.createElement("div");
+item.className = "history-item";
+const btn = document.createElement("button");
+        btn.className = "nav-item";
+        btn.textContent = "💬 " + chat.title;
+
+        btn.onclick = () => {
+            current = [...chat.messages];
+            current.id = chat.id;
+            messages.innerHTML = "";
+            document.querySelector(".welcome").style.display = "none";
+            current.forEach(m => addMessage(m.sender, m.text));
+        };
+
+        const del = document.createElement("button");
+        del.className = "delete-chat";
+        del.textContent = "🗑";
+
+        del.onclick = e => {
+            e.stopPropagation();
+            chats = chats.filter(c => c.id !== chat.id);
+
+            if (current.id === chat.id) {
+                current = [];
+                messages.innerHTML = "";
+                document.querySelector(".welcome").style.display = "block";
+            }
+
+            localStorage.setItem("novaChats", JSON.stringify(chats));
+            showHistory();
+ };
+  item.append(btn, del);
+  $("history").appendChild(item);
+    });
+}
+const oldSend = send;
+send = () => {
+    if (/who made you|who created you|who built you/i.test(input.value)) {
+        const text = input.value.trim();
+        input.value = "";
+        addMessage("user", text);
+        current.push({sender:"user", text});
+
+        const answer = "I was built by EITHOPYA (Nipun Kafle)! ";
+        addMessage("bot", answer);
+        current.push({sender:"bot", text:answer});
+        save();
+    } else oldSend();
+};
